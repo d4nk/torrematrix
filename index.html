@@ -10,6 +10,11 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="description" content="Websites built and maintained in-house for Coachella Valley businesses. $0 down, changes included every month, plus Google profile care, social media and NFC review stands.">
 <link rel="canonical" href="https://torrematrix.com/">
+<link rel="alternate" hreflang="en" href="https://torrematrix.com/">
+<link rel="alternate" hreflang="es" href="https://torrematrix.com/es/">
+<link rel="alternate" hreflang="x-default" href="https://torrematrix.com/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_US">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://torrematrix.com/">
 <meta property="og:site_name" content="Torre Matrix LLC">
@@ -220,7 +225,7 @@
    "name": "Who will I work with, and who owns my .com?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "You work directly with the owner, Tony De La Torre. Call or text (442) 234-2863, or email tony@torrematrix.com. We register your .com for you and move it into your name when your 12-month term ends. Your Facebook and Instagram pages stay in your name."
+    "text": "You work directly with the owner, Tony De La Torre. Call or text (442) 234-2863, or email tony@torrematrix.com. We register your .com for you and move it into your name when your 12-month term ends. Your Facebook and Instagram pages stay in your name. Tony has completed Anthropic's AI Fluency for Small Businesses course on Claude Academy."
    }
   }
  ]
@@ -279,6 +284,13 @@ h2{font-size:clamp(30px,4.2vw,48px);line-height:1.08}
   .nav ul{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:28px}
   .nav ul a{display:inline-block;padding:12px 0}}
 
+.nav .right{display:flex;align-items:center;gap:8px}
+.nav .lang{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;font:600 14px var(--data);text-decoration:none;color:var(--ink);border-radius:10px}
+.nav .lang:hover{text-decoration:underline}
+@media (max-width:900px){.nav .right{display:contents}.nav .call{order:2}.nav ul{order:3;width:auto;flex:1 1 calc(100% - 116px);min-width:0}
+  .nav .lang{order:4;flex:none;padding:0 12px;border:1px solid var(--line);background:var(--plate)}}
+@media (max-width:374px){.nav .brand span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+
 /* ---------- hero ---------- */
 .hero{position:relative;padding:40px 0 90px;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0;pointer-events:none;
@@ -323,7 +335,7 @@ h2{font-size:clamp(30px,4.2vw,48px);line-height:1.08}
 .terms{display:flex;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;font:600 13.5px var(--data)}
 .terms div{padding:11px 16px;background:var(--recess)}
 .terms div+div{border-left:1px solid var(--line)}
-.terms small{display:block;color:var(--mut);font-weight:500;font-size:11.5px;margin-bottom:2px}
+.terms small{display:block;color:var(--mut);font-weight:500;font-size:12px;margin-bottom:2px}
 .tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
 .tier{position:relative;display:flex;flex-direction:column;border-radius:18px;padding:28px 26px 26px;
   background:linear-gradient(180deg,var(--plate-hi),var(--plate));border:1px solid var(--line);
@@ -443,7 +455,7 @@ h2{font-size:clamp(30px,4.2vw,48px);line-height:1.08}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(21,211,62,.55)}70%{box-shadow:0 0 0 10px rgba(21,211,62,0)}100%{box-shadow:0 0 0 0 rgba(21,211,62,0)}}
 .sign b{font:700 16px var(--data)}
 .sign small{display:block;color:var(--mut);font-size:13px}
-.hours{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px;font:600 11.5px var(--data);text-align:center;color:var(--mut)}
+.hours{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px;font:600 12px var(--data);text-align:center;color:var(--mut)}
 .hours span{padding:6px 0;border-radius:6px;background:var(--recess)}
 .hours span.today{background:var(--led-off);color:var(--ink)}
 /* tap buttons */
@@ -464,7 +476,7 @@ h2{font-size:clamp(30px,4.2vw,48px);line-height:1.08}
   background-image:linear-gradient(90deg,transparent 40%,#444 40% 46%,transparent 46% 54%,#444 54% 60%,transparent 60%)}
 .ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
 .ba:has(input:focus-visible) .knob::after{outline:3px solid var(--green);outline-offset:3px}
-.ba .tag{position:absolute;bottom:10px;font:700 11.5px var(--data);padding:4px 8px;border-radius:6px;background:rgba(0,0,0,.65);color:#fff}
+.ba .tag{position:absolute;bottom:10px;font:700 12px var(--data);padding:4px 8px;border-radius:6px;background:rgba(0,0,0,.65);color:#fff}
 .ba .tag.l{left:10px}.ba .tag.r{right:10px}
 /* nfc */
 .nfc{position:relative;height:150px}
@@ -535,12 +547,15 @@ h2{font-size:clamp(30px,4.2vw,48px);line-height:1.08}
 
 /* ---------- footer ---------- */
 footer{border-top:1px solid var(--line);padding:56px 0 70px;background:#050607}
-footer .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}
+footer .wrap{display:grid;grid-template-columns:repeat(6,auto);justify-content:space-between;gap:24px}
+footer dd small{display:block;max-width:15em;color:var(--mut);font-size:13px;line-height:1.45;margin-top:4px}
 footer dt{font:600 12px var(--data);color:var(--mut);margin-bottom:6px}
 footer dd{font-size:15px}
 footer .soc{display:flex;align-items:center;gap:22px;min-height:44px}
 footer .soc a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
 footer .soc img{height:30px;width:auto}
+footer dd a{display:inline-block;min-height:24px}
+@media (max-width:1140px){footer .wrap{grid-template-columns:repeat(3,minmax(0,1fr));justify-content:stretch}}
 @media (max-width:900px){footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}footer .wrap>div:nth-child(n+3){grid-column:span 2}}
 /* FAQ */
 .faq{padding:100px 0;border-top:1px solid var(--line)}
@@ -564,7 +579,8 @@ footer .soc img{height:30px;width:auto}
       <li><a href="#features">What sites can do</a></li>
       <li><a href="#more">Stands &amp; more</a></li>
     </ul>
-    <a class="call" href="tel:+14422342863">(442) 234-2863</a>
+    <div class="right"><a class="lang" id="lang" href="/es/" hreflang="es" lang="es">Español</a>
+    <a class="call" href="tel:+14422342863">(442) 234-2863</a></div>
   </div>
 </header>
 
@@ -699,7 +715,7 @@ footer .soc img{height:30px;width:auto}
       <article class="card c-open rv d1">
         <h3>Open right now?</h3><p>Your hours show live, so nobody drives over to a locked door.</p>
         <div class="demo">
-          <div class="sign"><span class="dot" id="odot"></span><div><b id="otxt">Checking…</b><small>Sample hours: 9am to 9pm, every day</small></div></div>
+          <div class="sign"><span class="dot" id="odot"></span><div><b id="otxt">Checking…</b><small>Our own hours: 9am to 9pm Pacific, every day. Closed Thanksgiving, Christmas and New Year's Day.</small></div></div>
           <div class="hours" id="hours"></div>
         </div>
       </article>
@@ -862,7 +878,7 @@ footer .soc img{height:30px;width:auto}
       </div>
       <div class="faq-item rv d1">
         <h3>Who will I work with, and who owns my .com?</h3>
-        <p>You work directly with the owner, Tony De La Torre. Call or text <a href="tel:+14422342863">(442) 234-2863</a>, or email <a href="mailto:tony@torrematrix.com">tony@torrematrix.com</a>. We register your .com for you and move it into your name when your 12-month term ends. Your Facebook and Instagram pages stay in your name.</p>
+        <p>You work directly with the owner, Tony De La Torre. Call or text <a href="tel:+14422342863">(442) 234-2863</a>, or email <a href="mailto:tony@torrematrix.com">tony@torrematrix.com</a>. We register your .com for you and move it into your name when your 12-month term ends. Your Facebook and Instagram pages stay in your name. Tony has completed Anthropic's AI Fluency for Small Businesses course on Claude Academy (<a href="https://academy.claude.com/verify/0a6ee5f661e67515b164bb6712351c77" target="_blank" rel="noopener">see the badge</a>), and we use those skills to get your changes done faster.</p>
       </div>
     </div>
   </div>
@@ -900,6 +916,7 @@ footer .soc img{height:30px;width:auto}
     <div><dt>MFR</dt><dd>Torre Matrix LLC</dd></div>
     <div><dt>LOC</dt><dd>Cathedral City, CA</dd></div>
     <div><dt>PHONE</dt><dd><a href="tel:+14422342863">(442) 234-2863</a></dd></div>
+    <div><dt>HOURS</dt><dd>9am to 9pm, every day<small>Closed Thanksgiving, Christmas and New Year's Day</small></dd></div>
     <div><dt>CONTACT</dt><dd><a href="mailto:tony@torrematrix.com">tony@torrematrix.com</a></dd></div>
     <div><dt>FIND US</dt><dd class="soc">
       <a href="https://share.google/0zjesKHzEbW092nXA" target="_blank" rel="noopener" aria-label="Torre Matrix LLC on Google"><img src="icons/google.png" alt="" loading="lazy" width="29" height="30"></a>
@@ -923,6 +940,9 @@ footer .soc img{height:30px;width:auto}
   var nav=document.getElementById('nav');
   function onScroll(){nav.classList.toggle('scrolled',window.scrollY>10)}
   window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  /* language link keeps your place on the page */
+  document.getElementById('lang').addEventListener('click',function(){this.hash=location.hash});
 
   /* reveal on scroll */
   var targets=document.querySelectorAll('.rv,.scene,#speed');
@@ -972,12 +992,19 @@ footer .soc img{height:30px;width:auto}
     document.querySelectorAll('.c-lang [data-en]').forEach(function(el){el.textContent=el.dataset[l]});
   })});
 
-  /* open now (sample hours 9-21 daily, visitor's clock) */
-  var now=new Date(),hr=now.getHours()+now.getMinutes()/60,open=hr>=9&&hr<21;
-  document.getElementById('odot').className='dot '+(open?'on':'off');
-  document.getElementById('otxt').textContent=open?'Open now · until 9pm':'Closed · opens 9am';
-  var days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],hs=document.getElementById('hours');
-  days.forEach(function(dn,i){var s=document.createElement('span');s.textContent=dn;if(i===now.getDay())s.className='today';hs.appendChild(s)});
+  /* open now: our real hours, 9am-9pm Pacific every day, closed Thanksgiving, Christmas and New Year's Day */
+  var T={open:'Open now · until 9pm',closed:'Closed · opens 9am',holiday:'Closed today for the holiday',eve:'Closed · back after the holiday',days:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
+  var fmt=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',month:'numeric',day:'numeric',weekday:'short',hour:'numeric',minute:'numeric',hour12:false});
+  function pacific(t){var o={};fmt.formatToParts(new Date(t)).forEach(function(x){o[x.type]=x.value});
+    var dow=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(o.weekday),m=+o.month,n=+o.day;
+    return {dow:dow,hr:(+o.hour%24)+o.minute/60,hol:(m===12&&n===25)||(m===1&&n===1)||(m===11&&dow===4&&n>21&&n<29)}}
+  var hs=document.getElementById('hours');
+  T.days.forEach(function(dn){var s=document.createElement('span');s.textContent=dn;hs.appendChild(s)});
+  function showHours(){var n=pacific(Date.now()),open=!n.hol&&n.hr>=9&&n.hr<21,late=n.hr>=21&&pacific(Date.now()+864e5).hol;
+    document.getElementById('odot').className='dot '+(open?'on':'off');
+    document.getElementById('otxt').textContent=open?T.open:late?T.eve:n.hol&&n.hr<21?T.holiday:T.closed;
+    [].forEach.call(hs.children,function(s,i){s.className=i===n.dow?'today':''})}
+  showHours();setInterval(showHours,60000);
 
   /* NFC demo: plays once when seen, replays on demand (no endless loop) */
   var nfc=document.querySelector('.c-nfc');
