@@ -902,10 +902,10 @@ footer dd a{display:inline-block;min-height:24px}
       <p class="lead" style="margin-top:14px">Díganos eso que cree que no podemos hacer. Nos encantaría demostrarle que sí. Le respondemos con un plan y un precio en 2 días.</p>
       <p class="lead" style="margin-top:14px">¿Prefiere hablar? Llame o mande mensaje al <a href="tel:+14422342863">(442) 234-2863</a>, o escriba a <a href="mailto:tony@torrematrix.com">tony@torrematrix.com</a>.</p>
     </div>
-    <form class="rv d1" action="https://formsubmit.co/a95d42f9df7d80f65a3fb4369e2ff7e3" method="POST" id="askform">
-      <input type="hidden" name="_subject" value="Something else in mind? (torrematrix.com/es, in Spanish)">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_next" value="https://torrematrix.com/es/?sent=1#custom">
+    <form class="rv d1" action="https://torrematrix-forms.netlify.app/" method="POST" id="askform">
+      <input type="hidden" name="form-name" value="something-else">
+      <input type="hidden" name="subject" value="Something else in mind? (torrematrix.com/es, in Spanish)">
+      <input type="hidden" name="Page" value="https://torrematrix.com/es/">
       <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <label>El nombre de su negocio y la mejor forma de comunicarnos con usted<input type="text" name="Business and contact" required autocomplete="organization" placeholder="Nombre, teléfono o correo"></label>
       <label>¿Qué le quita tiempo, o qué quisiera que funcionara mejor?<textarea name="What takes your time" rows="3" required></textarea></label>
@@ -1040,7 +1040,14 @@ footer dd a{display:inline-block;min-height:24px}
     document.querySelectorAll('.items li').forEach(function(li){li.classList.toggle('hide',c!=='all'&&li.dataset.c!==c)});
   })});
 
-  /* sent message after FormSubmit redirect */
+  /* custom request form: goes to our Netlify form inbox without leaving the page */
+  var af=document.getElementById('askform'),aok=document.getElementById('ok'),thanks=aok.textContent;
+  af.addEventListener('submit',function(e){e.preventDefault();var b=af.querySelector('button');b.disabled=true;
+    fetch(af.action,{method:'POST',mode:'no-cors',body:new URLSearchParams(new FormData(af))})
+      .then(function(){aok.textContent=thanks;af.reset()},function(){aok.textContent="No se pudo enviar. Llame o mande un texto al (442) 234-2863."})
+      .then(function(){aok.style.display='block';b.disabled=false})});
+
+  /* sent message after a redirect */
   if(location.search.indexOf('sent=1')>-1){document.getElementById('ok').style.display='block'}
 })();
 </script>

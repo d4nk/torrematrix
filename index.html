@@ -901,10 +901,10 @@ footer dd a{display:inline-block;min-height:24px}
       <p class="lead" style="margin-top:14px">Tell us the thing you think we can't do. We'd love to prove you wrong. We'll come back with a plan and a price within 2 days.</p>
       <p class="lead" style="margin-top:14px">Rather talk? Call or text <a href="tel:+14422342863">(442) 234-2863</a>, or email <a href="mailto:tony@torrematrix.com">tony@torrematrix.com</a>.</p>
     </div>
-    <form class="rv d1" action="https://formsubmit.co/a95d42f9df7d80f65a3fb4369e2ff7e3" method="POST" id="askform">
-      <input type="hidden" name="_subject" value="Something else in mind? (torrematrix.com)">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_next" value="https://torrematrix.com/?sent=1#custom">
+    <form class="rv d1" action="https://torrematrix-forms.netlify.app/" method="POST" id="askform">
+      <input type="hidden" name="form-name" value="something-else">
+      <input type="hidden" name="subject" value="Something else in mind? (torrematrix.com)">
+      <input type="hidden" name="Page" value="https://torrematrix.com/">
       <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <label>Your business name and the best way to reach you<input type="text" name="Business and contact" required autocomplete="organization" placeholder="Name, phone or email"></label>
       <label>What's taking up your time, or what do you wish worked better?<textarea name="What takes your time" rows="3" required></textarea></label>
@@ -1039,7 +1039,14 @@ footer dd a{display:inline-block;min-height:24px}
     document.querySelectorAll('.items li').forEach(function(li){li.classList.toggle('hide',c!=='all'&&li.dataset.c!==c)});
   })});
 
-  /* sent message after FormSubmit redirect */
+  /* custom request form: goes to our Netlify form inbox without leaving the page */
+  var af=document.getElementById('askform'),aok=document.getElementById('ok'),thanks=aok.textContent;
+  af.addEventListener('submit',function(e){e.preventDefault();var b=af.querySelector('button');b.disabled=true;
+    fetch(af.action,{method:'POST',mode:'no-cors',body:new URLSearchParams(new FormData(af))})
+      .then(function(){aok.textContent=thanks;af.reset()},function(){aok.textContent="It didn't go through. Please call or text (442) 234-2863."})
+      .then(function(){aok.style.display='block';b.disabled=false})});
+
+  /* sent message after a redirect */
   if(location.search.indexOf('sent=1')>-1){document.getElementById('ok').style.display='block'}
 })();
 </script>
