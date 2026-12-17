@@ -329,6 +329,10 @@ h2{font-size:clamp(30px,4.2vw,48px);line-height:1.08}
 .ctas{display:flex;flex-wrap:wrap;gap:10px}
 @media (max-width:900px){.hero{padding-top:18px}.hero .wrap{grid-template-columns:1fr;gap:30px}.plaque{max-width:320px;padding:28px 26px 40px}}
 
+/* logo reveal: plays once per visit; without JavaScript, with reduced motion or on a repeat view the logo is simply there */
+.towerfx{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;pointer-events:none;transition:opacity .25s}
+.plaque img{transition:opacity .2s}.rev .plaque img{opacity:0}.rev .plaque .ledbar i{animation:none!important}
+
 /* ---------- packages ---------- */
 .packages{padding:40px 0 100px}
 .sec-head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:38px}
@@ -558,6 +562,7 @@ footer .soc img{height:30px;width:auto}
 footer dd a{display:inline-block;min-height:24px}
 @media (max-width:1140px){footer .wrap{grid-template-columns:repeat(3,minmax(0,1fr));justify-content:stretch}}
 @media (max-width:900px){footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}footer .wrap>div:nth-child(n+3){grid-column:span 2}}
+footer .legal{display:block;margin-top:20px}footer .legal a{display:inline-flex;align-items:center;min-height:44px;font-size:15px}
 /* FAQ */
 .faq{padding:100px 0;border-top:1px solid var(--line)}
 .faq-list{display:grid;grid-template-columns:1fr 1fr;column-gap:50px;margin-top:40px}
@@ -589,11 +594,67 @@ footer dd a{display:inline-block;min-height:24px}
 <!-- HERO -->
 <section class="hero">
   <div class="wrap">
+    <script>/* play the logo reveal only once per visit; if anything goes wrong the logo shows by itself after 6 seconds */
+(function(){try{if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.getItem('tower'))return;sessionStorage.setItem('tower','1')}catch(e){return}
+var d=document.documentElement;d.classList.add('rev');setTimeout(function(){d.classList.remove('rev')},6000)})()</script>
     <div class="plaque" id="plaque">
       <span class="screw a"></span><span class="screw b"></span><span class="screw c"></span><span class="screw d"></span>
       <img src="/logo-440.webp" width="440" height="357" alt="Logo de Torre Matrix LLC" fetchpriority="high">
       <span class="ledbar"><i></i></span>
     </div>
+    <script>
+/* logo reveal "The tower" (Tony's pick, 2026-12-17): once per visit, built from the same logo picture, no extra download */
+(function(){
+  var d=document.documentElement,p=document.getElementById('plaque'),im=p.querySelector('img');
+  if(!d.classList.contains('rev'))return;
+  function end(){d.classList.remove('rev')}
+  im.decode().then(function(){
+    if(!d.classList.contains('rev'))return;
+    var W=834,H=972,K=.3405,OX=77.9,OY=12.9,G='21,211,62',HOT='190,255,208',S=40,R=im.naturalWidth/440;
+    function mk(w,h){var c=document.createElement('canvas');c.width=w;c.height=h;return c}
+    function cl(v){return v<0?0:v>1?1:v}
+    function sp(t,a,b){return cl((t-a)/(b-a))}
+    function out(k){return 1-Math.pow(1-k,3)}
+    function bump(t,a,m,b){return t<m?sp(t,a,m):1-sp(t,m,b)}
+    function rnd(i){var s=Math.sin(i*127.1+11.7)*43758.5453;return s-Math.floor(s)}
+    /* a piece of the logo picture, in logo units */
+    function piece(c,x,y,w,h,X,Y,e){c.drawImage(im,(OX+x*K)*R,(OY+y*K)*R,w*K*R,h*K*R,X,Y,w+(e||0),h+(e||0))}
+    var L=[[18,786,98,76,0],[190,786,103,76,0],[369,786,102,76,0],[547,786,102,76,0],[723,786,93,76,0],
+      [18,894,98,60,1],[186,894,96,60,1],[337,894,80,60,1],[487,894,83,60,1],[642,894,16,60,1],[729,894,88,60,1]];
+    var pr=mk(417,486),pc=pr.getContext('2d',{willReadFrequently:true});pc.scale(.5,.5);piece(pc,0,0,W,H,0,0);
+    var px=pc.getImageData(0,0,417,486).data,cells=[],last=0,x,y,i,j,n;
+    for(y=0;y<740;y+=S)for(x=34;x<800;x+=S){n=0;for(j=y/2;j<y/2+20;j++)for(i=x/2;i<x/2+20;i++)n+=px[(j*417+i)*4+3]>150;
+      if(n>8){i=cells.length;var at=.05+(18-y/S)*.062+rnd(i)*.2;cells.push({x:x,y:y,at:at,r:rnd(i+900)});last=Math.max(last,at+.26)}}
+    /* the canvas covers the whole plaque, so blocks fall from its top edge */
+    var dpr=Math.min(1.5,window.devicePixelRatio||1),cv=mk(Math.round(p.clientWidth*dpr),Math.round(p.clientHeight*dpr)),c=cv.getContext('2d'),u=im.offsetWidth/440*K*dpr;
+    var tx=im.offsetLeft*dpr+OX/K*u,ty=im.offsetTop*dpr+OY/K*u,tm=mk(417,486),tc=tm.getContext('2d');tc.scale(.5,.5);
+    cv.className='towerfx';cv.setAttribute('aria-hidden','true');p.appendChild(cv);
+    function blob(x,y,r,a){if(a<=0)return;var g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba('+G+','+a+')');g.addColorStop(1,'rgba('+G+',0)');c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2)}
+    function mask(){tc.globalCompositeOperation='destination-in';piece(tc,0,0,W,770,0,0);c.globalCompositeOperation='lighter';c.drawImage(tm,0,0,W,H);c.globalCompositeOperation='source-over'}
+    function fresh(){tc.globalCompositeOperation='source-over';tc.clearRect(0,0,W,H)}
+    var LEN=last+1.05,t0=0;
+    function draw(t){
+      c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);c.setTransform(u,0,0,u,tx,ty);
+      var g=bump(t,0,.2,last),whole=sp(t,last,last+.3),k,f,q,h,Y,a;
+      if(g>0){c.fillStyle='rgba('+G+','+.5*g+')';c.fillRect(40,738,740,3);blob(417,738,420,.16*g)}
+      if(whole<1)cells.forEach(function(q){f=sp(t,q.at,q.at+.26);if(f<=0)return;Y=q.y-(520+380*q.r)*(1-f*f*f);
+        if(f<1){h=190*f;a=c.createLinearGradient(0,Y-h,0,Y+S);a.addColorStop(0,'rgba('+G+',0)');a.addColorStop(1,'rgba('+G+',.5)');
+          c.globalAlpha=f;c.fillStyle=a;c.fillRect(q.x+3,Y-h,S-6,h+S);c.fillStyle='rgb('+HOT+')';c.fillRect(q.x+3,Y+3,S-6,S-6);c.globalAlpha=1}
+        else piece(c,q.x,q.y,S,S,q.x,q.y,.6)});
+      if(whole>0){c.globalAlpha=whole;piece(c,-200,-30,1234,800,-200,-30);c.globalAlpha=1}
+      /* each block glows when it lands, then cools */
+      if(t<last+.6){fresh();cells.forEach(function(q){h=t-q.at-.26;if(h<0||h>.5)return;tc.fillStyle='rgba('+(h<.07?HOT:G)+','+Math.pow(1-h/.5,2)+')';tc.fillRect(q.x+1.5,q.y+1.5,S-3,S-3)});mask()}
+      /* one sweep of light over the metal */
+      k=sp(t,last+.05,last+.75);if(k>0&&k<1){fresh();x=-300+1500*k;a=tc.createLinearGradient(x-130,0,x+130,90);a.addColorStop(0,'rgba(255,255,255,0)');a.addColorStop(.5,'rgba(255,255,255,.75)');a.addColorStop(1,'rgba(255,255,255,0)');tc.fillStyle=a;tc.fillRect(0,0,W,H);mask()}
+      blob(417,380,760,.22*bump(t,last-.05,last+.08,last+.6));
+      L.forEach(function(q,i){var s=last-.12+(q[4]?.22+(i-5)*.06:i*.06),e=sp(t,s,s+.3),b,v,h=q[3]/5;if(e<=0)return;
+        for(b=0;b<5;b++){v=out(sp(e,(4-b)*.12,(4-b)*.12+.5));if(v<=0)continue;c.globalAlpha=v;piece(c,q[0]-6,q[1]+b*h,q[2]+12,h,q[0]-6,q[1]+b*h-46*(1-v),.4)}c.globalAlpha=1});
+    }
+    function go(now){if(!t0)t0=now;var t=(now-t0)/1000;if(!d.classList.contains('rev')||t>=LEN){end();cv.style.opacity=0;setTimeout(function(){cv.remove()},300);return}draw(t);requestAnimationFrame(go)}
+    requestAnimationFrame(go);
+  }).catch(end);
+})();
+</script>
     <div>
       <h1 id="h1">Páginas web para negocios del Valle de Coachella, hechas y mantenidas por nosotros mismos.</h1>
       <p class="lead">Un sitio de verdad hecho para su negocio, línea directa con el dueño y cambios incluidos cada mes. Sin un pago grande para empezar, solo una tarifa mensual.</p>
@@ -934,6 +995,7 @@ footer dd a{display:inline-block;min-height:24px}
       <a href="https://www.instagram.com/torrematrix/" target="_blank" rel="noopener" aria-label="Torre Matrix en Instagram"><img src="/icons/instagram.png" alt="" loading="lazy" width="30" height="30"></a>
       <a href="https://www.yelp.com/biz/torre-matrix-cathedral-city" target="_blank" rel="noopener" aria-label="Torre Matrix en Yelp"><img src="/icons/yelp.png" alt="" loading="lazy" width="27" height="30"></a></dd></div>
   </dl>
+  <p class="wrap legal"><a href="/privacidad/">Privacidad</a></p>
 </footer>
 
 <script>
