@@ -98,4 +98,18 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://torrematrix.com/es/redes-sociales/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://torrematrix.com/social-media-management/"/>
   </url>
+  <url>
+    <loc>https://torrematrix.com/nfc-review-stands/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://torrematrix.com/nfc-review-stands/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://torrematrix.com/es/placas-nfc/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://torrematrix.com/nfc-review-stands/"/>
+  </url>
+  <url>
+    <loc>https://torrematrix.com/es/placas-nfc/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://torrematrix.com/nfc-review-stands/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://torrematrix.com/es/placas-nfc/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://torrematrix.com/nfc-review-stands/"/>
+  </url>
 </urlset>
