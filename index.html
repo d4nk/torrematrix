@@ -114,7 +114,8 @@
     "itemOffered": {
      "@type": "Service",
      "name": "Website package: Starter"
-    }
+    },
+    "description": "With a 12-month plan"
    },
    {
     "@type": "Offer",
@@ -130,7 +131,8 @@
     "itemOffered": {
      "@type": "Service",
      "name": "Website package: Spotlight"
-    }
+    },
+    "description": "With a 12-month plan"
    },
    {
     "@type": "Offer",
@@ -146,7 +148,8 @@
     "itemOffered": {
      "@type": "Service",
      "name": "Website package: Full Service"
-    }
+    },
+    "description": "With a 12-month plan"
    }
   ]
  }
@@ -169,7 +172,7 @@
    "name": "How much does a website cost with Torre Matrix?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Plans are $99, $199 or $299 a month. Starter ($99) is your website, up to 5 pages, with 2 changes a month. Spotlight ($199) adds Google profile care, up to 8 pages and 8 changes a month. Full Service ($299) adds Instagram and Facebook management and 30 changes a month."
+    "text": "Plans are $99, $199 or $299 a month with a 12-month plan. Starter ($99) is your website, up to 5 pages, with 2 changes a month. Spotlight ($199) adds Google profile care, up to 8 pages and 8 changes a month. Full Service ($299) adds Instagram and Facebook management and 30 changes a month."
    }
   },
   {
@@ -178,6 +181,22 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "No. You pay $0 at signing. Website plans run for 12 months at one monthly rate, and your price is locked for the whole term. Your .com, hosting and the security padlock are included."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do I have to sign for a year?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The prices on this page are for a 12-month plan. That's our lowest price, it can't go up during the year, and it gives us time to keep your site working for you instead of just handing you a website. If you'd rather not sign for a year, month to month has a 3-month minimum and costs more: Starter is $129 a month, Spotlight $259 and Full Service $389."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What happens after my site is live?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "We keep taking care of it. Every plan includes changes each month, made by us, plus hosting and the security padlock. Spotlight adds 4 Google posts a month, replies to your reviews and a visit every 6 months for new photos and video. Full Service runs your Instagram and Facebook too."
    }
   },
   {
@@ -570,6 +589,7 @@ footer .legal{display:block;margin-top:20px}footer .legal a{display:inline-flex;
 .faq-item p{color:var(--sub);margin-top:10px;max-width:36em}
 .faq-item a{color:var(--ink)}
 @media (max-width:900px){.faq{padding:80px 0}.faq-list{grid-template-columns:1fr;margin-top:28px}.faq-item{padding:22px 0}}
+.tier .term{font:600 15.5px/1.35 var(--body);color:var(--ink);margin-top:8px}.byo .term{display:block;white-space:normal;font:400 14.5px/1.35 var(--body);color:var(--sub);margin-top:3px}@media (min-width:901px){.byo .term{white-space:nowrap}}#year{scroll-margin-top:90px}.yr{margin-top:34px;border:1px solid var(--line);border-radius:18px;background:var(--recess);padding:26px 26px 28px}.yr h3{font-size:22px}.yr dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 28px;margin-top:20px}.yr dt{font:400 44px/1 var(--display);color:var(--ink)}.yr dd{color:var(--sub);font-size:16px;line-height:1.4;margin-top:8px;max-width:15em}@media (max-width:900px){.yr{padding:22px 20px 24px}.yr dl{grid-template-columns:repeat(2,minmax(0,1fr))}.yr dt{font-size:38px}}.yr+.fine{margin-top:28px}
 </style>
 </head>
 <body>
@@ -673,14 +693,14 @@ var d=document.documentElement;d.classList.add('rev');setTimeout(function(){d.cl
   <div class="wrap">
     <div class="sec-head">
       <div class="rv"><h2>Website packages</h2>
-        <p class="lead">We build and maintain your site in-house: not a template, not a support queue. Every plan starts at $0 down with one straightforward monthly rate.</p></div>
+        <p class="lead">We build and maintain your site in-house: not a template, not a support queue. You pay $0 at signing, then one locked monthly price while we take care of it all year.</p></div>
       <div class="terms rv d1"><div><small>At signing</small>$0</div><div><small>Term</small>12 months</div><div><small>Your price</small>Locked for the term</div></div>
     </div>
     <div class="tiers">
       <article class="tier rv">
         <div class="top"><span class="led"></span>Website</div>
         <h3>Starter</h3><p class="who">A clean website that brings you customers.</p>
-        <div class="price">$99<small>/month</small></div><p class="save"></p>
+        <div class="price">$99<small>/month</small></div><p class="term">with a 12-month plan</p><p class="save"></p>
         <ul><li>Your site, up to <b>5 pages</b></li><li>Your <b>own .com</b>, plus hosting and the security padlock</li><li>Tap-to-call and directions</li><li>Your Google listing linked to your site</li><li><b>2 changes a month</b></li></ul>
         <a class="btn ghost" href="mailto:tony@torrematrix.com?subject=Starter%20package">Choose Starter</a>
       </article>
@@ -688,26 +708,28 @@ var d=document.documentElement;d.classList.add('rev');setTimeout(function(){d.cl
         <span class="flag">Most popular</span>
         <div class="top"><span class="led"></span>Everything in Starter, plus</div>
         <h3>Spotlight</h3><p class="who">Your site, plus staying on top of Google.</p>
-        <div class="price">$199<small>/month</small></div><p class="save">Saves $39 a month vs. buying these separately</p>
+        <div class="price">$199<small>/month</small></div><p class="term">with a 12-month plan</p><p class="save">Saves $39 a month vs. buying these separately</p>
         <ul><li>Up to <b>8 pages</b></li><li><b>8 changes a month</b>, done within 48 hours</li><li>Google profile care: 4 Google posts a month, replies to your reviews, fresh photos</li><li>A visit for new photos and video every 6 months</li><li>2 NFC review placards included</li></ul>
         <a class="btn" href="mailto:tony@torrematrix.com?subject=Spotlight%20package">Choose Spotlight</a>
       </article>
       <article class="tier rv d2">
         <div class="top"><span class="led"></span>Everything in Spotlight, plus</div>
         <h3>Full Service</h3><p class="who">We run your whole online presence. You run your business.</p>
-        <div class="price">$299<small>/month</small></div><p class="save">Saves $118 a month vs. buying these separately</p>
+        <div class="price">$299<small>/month</small></div><p class="term">with a 12-month plan</p><p class="save">Saves $118 a month vs. buying these separately</p>
         <ul><li>Instagram and Facebook run for you: 3 posts a week, plus Stories for specials and events</li><li>Comments and messages answered within 1 business day; your pages stay in your name</li><li>Visits every 4 months instead of 6</li><li><b>30 changes a month</b>, done within 48 hours</li><li>3 NFC review placards included</li></ul>
         <a class="btn ghost" href="mailto:tony@torrematrix.com?subject=Full%20Service%20package">Choose Full Service</a>
       </article>
     </div>
+    <p class="fine">Prices are for a 12-month plan. Month to month is available at a higher price. <a style="color:var(--ink)" href="#year">How that works</a></p>
+    <div class="yr rv"><h3>What a year of Spotlight adds up to</h3><dl><div><dt>96</dt><dd>changes to your site if you need them, 8 a month</dd></div><div><dt>48</dt><dd>posts on your Google listing</dd></div><div><dt>2</dt><dd>visits for new photos and video</dd></div><div><dt>12</dt><dd>months of replies to your reviews</dd></div></dl></div>
     <p class="fine">1 change = one small edit: a new price, new hours, a photo swap, or one line of text.</p>
     <p class="fine"><a href="/websites/" style="display:inline-block;padding:4px 0;color:var(--ink)">What a website costs, what’s extra and when you pay</a></p>
 
     <details class="byo rv">
       <summary>Build your own <span>Pick pieces one at a time</span><i class="chev" aria-hidden="true"></i></summary>
       <table>
-        <tr><td>Website, Starter level</td><td>Everything in the Starter column</td><td>$99/mo</td></tr>
-        <tr><td>Website, Growth level</td><td>Up to 8 pages, 8 changes a month, a visit for new photos and video every 6 months</td><td>$179/mo</td></tr>
+        <tr><td>Website, Starter level</td><td>Everything in the Starter column</td><td>$99/mo<span class="term">with a 12-month plan</span></td></tr>
+        <tr><td>Website, Growth level</td><td>Up to 8 pages, 8 changes a month, a visit for new photos and video every 6 months</td><td>$179/mo<span class="term">with a 12-month plan</span></td></tr>
         <tr><td>Google profile care</td><td>4 Google posts a month, review replies, photos. Month to month</td><td>$59/mo</td></tr>
         <tr><td>Instagram + Facebook management</td><td>3 posts a week, replies within 1 business day, pages stay yours</td><td>$179/mo</td></tr>
         <tr><td>Google listing setup or cleanup</td><td>One time. Free with any package or with Google profile care</td><td>$99</td></tr>
@@ -925,11 +947,19 @@ var d=document.documentElement;d.classList.add('rev');setTimeout(function(){d.cl
     <div class="faq-list">
       <div class="faq-item rv">
         <h3>How much does a website cost with Torre Matrix?</h3>
-        <p>Plans are $99, $199 or $299 a month. Starter ($99) is your website, up to 5 pages, with 2 changes a month. Spotlight ($199) adds Google profile care, up to 8 pages and 8 changes a month. Full Service ($299) adds Instagram and Facebook management and 30 changes a month.</p>
+        <p>Plans are $99, $199 or $299 a month with a 12-month plan. Starter ($99) is your website, up to 5 pages, with 2 changes a month. Spotlight ($199) adds Google profile care, up to 8 pages and 8 changes a month. Full Service ($299) adds Instagram and Facebook management and 30 changes a month.</p>
       </div>
       <div class="faq-item rv d1">
         <h3>Do I have to pay anything up front?</h3>
         <p>No. You pay $0 at signing. Website plans run for 12 months at one monthly rate, and your price is locked for the whole term. Your .com, hosting and the security padlock are included.</p>
+      </div>
+      <div class="faq-item rv" id="year">
+        <h3>Do I have to sign for a year?</h3>
+        <p>The prices on this page are for a 12-month plan. That's our lowest price, it can't go up during the year, and it gives us time to keep your site working for you instead of just handing you a website. If you'd rather not sign for a year, month to month has a 3-month minimum and costs more: Starter is $129 a month, Spotlight $259 and Full Service $389.</p>
+      </div>
+      <div class="faq-item rv d1">
+        <h3>What happens after my site is live?</h3>
+        <p>We keep taking care of it. Every plan includes changes each month, made by us, plus hosting and the security padlock. Spotlight adds 4 Google posts a month, replies to your reviews and a visit every 6 months for new photos and video. Full Service runs your Instagram and Facebook too.</p>
       </div>
       <div class="faq-item rv">
         <h3>How fast do you make changes to my site?</h3>

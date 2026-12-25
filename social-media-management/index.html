@@ -102,7 +102,7 @@ blockquote footer{font-size:16px;color:var(--studio-sub);margin-top:12px}
 .end p{color:var(--sub);margin:12px 0 26px;max-width:36em}
 .foot{border-top:1px solid var(--line);background:#050607;padding:22px 0 40px;font-size:16px}
 .foot .wrap{display:flex;flex-wrap:wrap;gap:4px 32px}
-.foot a,.foot span{display:inline-flex;align-items:center;min-height:44px}
+.foot a,.foot span{display:inline-flex;align-items:center;min-height:44px}.foot a[aria-current="page"]{font-weight:700}
 @media (max-width:860px){
 .intro{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:34px;padding-bottom:56px}.intro p{font-size:18px}
 .bill,.plans,.work,.faq,.end{padding-top:56px;padding-bottom:60px}
@@ -126,6 +126,7 @@ tr{border-top:1px solid var(--line);padding:20px 0}tbody th,td{border:0;padding:
 .job p{color:var(--sub);max-width:38em;margin-top:12px;font-size:17px}
 .job a{color:var(--ink)}
 @media (max-width:860px){.job{padding-top:56px;padding-bottom:60px}}
+td.p .term{display:block;white-space:normal;font:400 16px/1.35 var(--body);color:var(--ink);margin-top:6px;min-width:9.5em}
 </style>
 </head>
 <body>
@@ -140,7 +141,7 @@ tr{border-top:1px solid var(--line);padding:20px 0}tbody th,td{border:0;padding:
 <section class="plans" id="prices"><div class="wrap"><h2>What social media management costs</h2><p class="lead">On its own, Instagram and Facebook management is $179 a month, month to month. In Full Service it comes with your website and Google profile care, plus Stories for your specials and events.</p>
 <table><thead><tr><th scope="col">Plan</th><th scope="col">Price</th><th scope="col">What it covers</th></tr></thead><tbody>
 <tr><th scope="row">Instagram + Facebook management</th><td class="p">$179<small>/month</small></td><td>3 posts a week, comments and messages answered within 1 business day, captions in English or bilingual. Your pages stay in your name.</td></tr>
-<tr><th scope="row">Full Service</th><td class="p">$299<small>/month</small></td><td>Everything in Spotlight (your 8-page website and Google profile care), plus Instagram and Facebook with 3 posts a week and Stories for specials and events, 30 website changes a month, visits for new photos and video every 4 months, and 3 review placards.</td></tr>
+<tr><th scope="row">Full Service</th><td class="p">$299<small>/month</small><span class="term">with a 12-month plan</span></td><td>Everything in Spotlight (your 8-page website and Google profile care), plus Instagram and Facebook with 3 posts a week and Stories for specials and events, 30 website changes a month, visits for new photos and video every 4 months, and 3 review placards.</td></tr>
 </tbody></table>
 <p class="tip">Full Service saves $118 a month over buying the website, Google profile care and social media apart.</p></div></section>
 <section class="job"><div class="wrap"><h2>Real work: Las Adelitas Market</h2><p>Las Adelitas Market, a carnicería, Mexican market and taco truck in Bishop, had only a Facebook page for six years. We built their first website, in English and Spanish, and we take care of their Facebook and Instagram. See the site: <a href="https://lasadelitasjgn.com">lasadelitasjgn.com</a></p></div></section>
@@ -151,6 +152,6 @@ tr{border-top:1px solid var(--line);padding:20px 0}tbody th,td{border:0;padding:
 <section class="faq"><div class="wrap"><h2>Questions we get</h2><dl><div><dt>Do my Facebook and Instagram pages stay mine?</dt><dd>Yes. Your pages stay in your name. We work on them for you.</dd></div><div><dt>Can you post in Spanish?</dt><dd>Yes. Captions can be in English, or in English and Spanish.</dd></div><div><dt>How fast do you answer my customers?</dt><dd>We answer comments and messages within 1 business day.</dd></div><div><dt>Are Stories included?</dt><dd>On its own, the plan is 3 posts a week. Stories for your specials and events come with Full Service.</dd></div><div><dt>Do you buy followers or likes?</dt><dd>No. Never. Fake followers don’t buy anything, and they can get a page in trouble.</dd></div><div><dt>Who do I talk to?</dt><dd>The owner, Tony De La Torre. The number on this page reaches him directly.</dd></div></dl></div></section>
 <section class="end"><div class="wrap"><h2>Let’s look at your pages</h2><p>Text or call with your business name. We’ll look at your Facebook and Instagram and tell you what we would post first.</p><div class="btns"><a class="btn" href="sms:+14422342863">Text us</a><a class="btn ghost" href="tel:+14422342863">Call (442) 234-2863</a></div></div></section>
 </main>
-<footer class="foot"><div class="wrap"><span>Torre Matrix LLC, Cathedral City, CA</span><a href="mailto:tony@torrematrix.com">tony@torrematrix.com</a><a href="/">See everything we do</a><a href="/websites/">Web design and prices</a><a href="/google-business-profile/">Google profile care</a><a href="/privacy/">Privacy</a></div></footer>
+<footer class="foot"><div class="wrap"><span>Torre Matrix LLC, Cathedral City, CA</span><a href="mailto:tony@torrematrix.com">tony@torrematrix.com</a><a href="/">See everything we do</a><a href="/websites/">Web design and prices</a><a href="/google-business-profile/">Google profile care</a><a href="/social-media-management/" aria-current="page">Social media management</a><a href="/nfc-review-stands/">Tap stands</a><a href="/privacy/">Privacy</a><a href="/accessibility/">Accessibility</a></div></footer>
 </body>
 </html>

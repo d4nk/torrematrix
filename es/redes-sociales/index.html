@@ -102,7 +102,7 @@ blockquote footer{font-size:16px;color:var(--studio-sub);margin-top:12px}
 .end p{color:var(--sub);margin:12px 0 26px;max-width:36em}
 .foot{border-top:1px solid var(--line);background:#050607;padding:22px 0 40px;font-size:16px}
 .foot .wrap{display:flex;flex-wrap:wrap;gap:4px 32px}
-.foot a,.foot span{display:inline-flex;align-items:center;min-height:44px}
+.foot a,.foot span{display:inline-flex;align-items:center;min-height:44px}.foot a[aria-current="page"]{font-weight:700}
 @media (max-width:860px){
 .intro{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:34px;padding-bottom:56px}.intro p{font-size:18px}
 .bill,.plans,.work,.faq,.end{padding-top:56px;padding-bottom:60px}
@@ -126,6 +126,7 @@ tr{border-top:1px solid var(--line);padding:20px 0}tbody th,td{border:0;padding:
 .job p{color:var(--sub);max-width:38em;margin-top:12px;font-size:17px}
 .job a{color:var(--ink)}
 @media (max-width:860px){.job{padding-top:56px;padding-bottom:60px}}
+td.p .term{display:block;white-space:normal;font:400 16px/1.35 var(--body);color:var(--ink);margin-top:6px;min-width:9.5em}
 </style>
 </head>
 <body>
@@ -140,7 +141,7 @@ tr{border-top:1px solid var(--line);padding:20px 0}tbody th,td{border:0;padding:
 <section class="plans" id="precios"><div class="wrap"><h2>Cuánto cuesta el manejo de redes sociales</h2><p class="lead">Por separado, el manejo de Instagram y Facebook cuesta $179 al mes, mes a mes. En Full Service viene con su página web y el cuidado del perfil de Google, más Stories para sus ofertas y eventos.</p>
 <table><thead><tr><th scope="col">Plan</th><th scope="col">Precio</th><th scope="col">Qué incluye</th></tr></thead><tbody>
 <tr><th scope="row">Manejo de Instagram + Facebook</th><td class="p">$179<small>/mes</small></td><td>3 publicaciones a la semana, comentarios y mensajes contestados en 1 día hábil, textos en inglés o bilingües. Sus páginas siguen a su nombre.</td></tr>
-<tr><th scope="row">Full Service</th><td class="p">$299<small>/mes</small></td><td>Todo lo de Spotlight (su sitio de 8 páginas y el cuidado del perfil de Google), más Instagram y Facebook con 3 publicaciones a la semana y Stories para ofertas y eventos, 30 cambios al mes en su sitio, visitas para fotos y video nuevos cada 4 meses y 3 placas de reseñas.</td></tr>
+<tr><th scope="row">Full Service</th><td class="p">$299<small>/mes</small><span class="term">con plan de 12 meses</span></td><td>Todo lo de Spotlight (su sitio de 8 páginas y el cuidado del perfil de Google), más Instagram y Facebook con 3 publicaciones a la semana y Stories para ofertas y eventos, 30 cambios al mes en su sitio, visitas para fotos y video nuevos cada 4 meses y 3 placas de reseñas.</td></tr>
 </tbody></table>
 <p class="tip">Full Service le ahorra $118 al mes comparado con pagar por separado la página web, el cuidado del perfil de Google y las redes sociales.</p></div></section>
 <section class="job"><div class="wrap"><h2>Trabajo real: Las Adelitas Market</h2><p>Las Adelitas Market, carnicería, tienda mexicana y truck de tacos en Bishop, tuvo solo una página de Facebook por seis años. Le hicimos su primera página web, en inglés y en español, y nos encargamos de su Facebook e Instagram. Vea el sitio: <a href="https://lasadelitasjgn.com">lasadelitasjgn.com</a></p></div></section>
@@ -151,6 +152,6 @@ tr{border-top:1px solid var(--line);padding:20px 0}tbody th,td{border:0;padding:
 <section class="faq"><div class="wrap"><h2>Preguntas que nos hacen</h2><dl><div><dt>¿Mis páginas de Facebook e Instagram siguen siendo mías?</dt><dd>Sí. Sus páginas siguen a su nombre. Nosotros trabajamos en ellas por usted.</dd></div><div><dt>¿Pueden publicar en español?</dt><dd>Sí. Los textos pueden ser en inglés, o en inglés y español.</dd></div><div><dt>¿Qué tan rápido contestan a mis clientes?</dt><dd>Contestamos comentarios y mensajes en 1 día hábil.</dd></div><div><dt>¿Las Stories están incluidas?</dt><dd>Por separado, el plan es de 3 publicaciones a la semana. Las Stories para sus ofertas y eventos vienen con Full Service.</dd></div><div><dt>¿Compran seguidores o “me gusta”?</dt><dd>No. Nunca. Los seguidores falsos no compran nada, y pueden meter a una página en problemas.</dd></div><div><dt>¿Con quién hablo?</dt><dd>Con el dueño, Tony De La Torre. El número de esta página es directo con él.</dd></div></dl></div></section>
 <section class="end"><div class="wrap"><h2>Revisemos sus páginas</h2><p>Mande mensaje o llame con el nombre de su negocio. Revisamos su Facebook e Instagram y le decimos qué publicaríamos primero.</p><div class="btns"><a class="btn" href="sms:+14422342863">Mande mensaje</a><a class="btn ghost" href="tel:+14422342863">Llame al (442) 234-2863</a></div></div></section>
 </main>
-<footer class="foot"><div class="wrap"><span>Torre Matrix LLC, Cathedral City, CA</span><a href="mailto:tony@torrematrix.com">tony@torrematrix.com</a><a href="/es/">Vea todo lo que hacemos</a><a href="/es/paginas-web/">Páginas web y precios</a><a href="/es/perfil-de-google/">Perfil de Google</a><a href="/privacidad/">Privacidad</a></div></footer>
+<footer class="foot"><div class="wrap"><span>Torre Matrix LLC, Cathedral City, CA</span><a href="mailto:tony@torrematrix.com">tony@torrematrix.com</a><a href="/es/">Vea todo lo que hacemos</a><a href="/es/paginas-web/">Páginas web y precios</a><a href="/es/perfil-de-google/">Perfil de Google</a><a href="/es/redes-sociales/" aria-current="page">Redes sociales</a><a href="/es/placas-nfc/">Bases NFC</a><a href="/privacidad/">Privacidad</a><a href="/accesibilidad/">Accesibilidad</a></div></footer>
 </body>
 </html>
